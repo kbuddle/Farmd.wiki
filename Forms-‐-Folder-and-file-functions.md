@@ -1,368 +1,310 @@
-The database folder contains several classes and functions that handle various database operations, including transactions, queries, and utility functions. Here is an overview of the key classes and functions:
+**FILENAME: database_services.py**
 
-# database_services.py
-## DatabaseService
+## CLASS: `DatabaseService`
 
+### `__init__(self, database_manager)`
 
-- **Description**: Handles database transactions and queries for CRUD operations.
-- **Methods**:
-  - 
+#### Description
+Initializes the database service and manages database transactions.
 
-__init__(self, database_manager)
+### `add_item(self, context, data)`
 
-: Initializes the database service.
-  - 
+#### Description
+Inserts a new record into the database.
 
-add_item(self, context, data)
+### `update_item(self, context, item_id, updated_data)`
 
-: Inserts a new record into the database.
-  - 
+#### Description
+Updates an existing record in the database.
 
-update_item(self, context, item_id, updated_data)
+### `clone_item(self, context, item_id)`
 
-: Updates an existing record in the database.
-  - 
+#### Description
+Clones an existing record by duplicating its values.
 
-clone_item(self, context, item_id)
+### `delete_item(self, context, item_id)`
 
-: Clones an existing record by duplicating its values.
-  - 
+#### Description
+Deletes a record from the database.
 
-delete_item(self, context, item_id)
+### `fetch_all(self, context)`
 
-: Deletes a record from the database.
-  - 
+#### Description
+Fetches all records from the database.
 
-fetch_all(self, context)
+### `get_primary_key(self, context)`
 
-: Fetches all records from the database.
-  - 
+#### Description
+Retrieves the primary key column for a given table context.
 
-get_primary_key(self, context)
+---
 
-: Retrieves the primary key column for a given table context.
+**FILENAME: database_transaction.py**
 
-# database_transaction.py
+## CLASS: `DatabaseTransactionManager`
 
-## DatabaseTransactionManager
+### `__init__(self, db_path=DATABASE_PATH)`
 
+#### Description
+Initializes the transaction manager with the database path.
 
-- **Description**: Handles database transactions while ensuring connection tracking.
-- **Methods**:
-  - 
+### `get_connection(self)`
 
-__init__(self, db_path=DATABASE_PATH)
+#### Description
+Returns the active database connection.
 
-: Initializes the transaction manager with the database path.
-  - 
+### `get_cursor(self)`
 
-get_connection(self)
+#### Description
+Returns the active database cursor.
 
-: Returns the active database connection.
-  - 
+### `open_connection(self)`
 
-get_cursor(self)
+#### Description
+Opens a new database connection if not already opened.
 
-: Returns the active database cursor.
-  - 
+### `begin_transaction(self)`
 
-open_connection(self)
+#### Description
+Begins a database transaction.
 
-: Opens a new database connection if not already opened.
-  - 
+### `commit_transaction(self)`
 
-begin_transaction(self)
+#### Description
+Commits the current transaction.
 
-: Begins a database transaction.
-  - 
+### `rollback_transaction(self)`
 
-commit_transaction(self)
+#### Description
+Rolls back the current transaction.
 
-: Commits the current transaction.
-  - 
+### `close(self)`
 
-rollback_transaction(self)
+#### Description
+Closes the database transaction and ensures cleanup.
 
-: Rolls back the current transaction.
-  - 
+### `close_all_connections(self)`
 
-close(self)
+#### Description
+Closes all active database connections.
 
-: Closes the database transaction and ensures cleanup.
-  - 
+---
 
-close_all_connections(self)
+**FILENAME: query_generator.py**
 
-: Closes all active database connections.
+## CLASS: `QueryGenerator`
 
-# query_generator.py
+### `__init__(self, context_name, database_manager, debug=False)`
 
-## QueryGenerator
+#### Description
+Initializes the `QueryGenerator` with the context name and retrieves column definitions.
 
+### `generate_fetch_query(self)`
 
-- **Description**: Generates SQL queries dynamically based on column definitions and context (e.g., Suppliers, Assemblies).
-- **Methods**:
-  - 
+#### Description
+Generates a SQL `SELECT` query.
 
-__init__(self, context_name, database_manager, debug=False)
+### `generate_insert_query(self)`
 
-: Initializes the QueryGenerator with the context name and retrieves column definitions.
-  - 
+#### Description
+Generates a SQL `INSERT` query.
 
-generate_fetch_query(self)
+### `generate_update_query(self)`
 
-: Generates a SQL SELECT query.
-  - 
+#### Description
+Generates a SQL `UPDATE` query.
 
-generate_insert_query(self)
+### `generate_delete_query(self)`
 
-: Generates a SQL INSERT query.
-  - 
+#### Description
+Generates a SQL `DELETE` query.
 
-generate_update_query(self)
+### `generate_sort_query(self, base_query, sort_column, sort_direction)`
 
-: Generates a SQL UPDATE query.
-  - 
+#### Description
+Generates a SQL query for sorting.
 
-generate_delete_query(self)
+### `get_all_queries(self)`
 
-: Generates a SQL DELETE query.
-  - 
+#### Description
+Returns all generated queries.
 
-generate_sort_query(self, base_query, sort_column, sort_direction)
+---
 
-: Generates a SQL query for sorting.
-  - 
+**FILENAME: database_manager.py**
 
-get_all_queries(self)
+## CLASS: `DatabaseManager`
 
-: Returns all generated queries.
+### `__init__(self, db_path=DATABASE_PATH)`
 
-### 
+#### Description
+Initializes the database manager with a connection and executor.
 
-database_manager.py
+### `get_primary_key(context)`
 
+#### Description
+Retrieves the primary key column for a given table context.
 
-#### 
+### `get_connection(self)`
 
-DatabaseManager
+#### Description
+Returns the active database connection.
 
+### `get_cursor(self)`
 
-- **Description**: Manages all database operations (CRUD) in an OOP approach.
-- **Methods**:
-  - 
+#### Description
+Returns the active database cursor.
 
-__init__(self, db_path=DATABASE_PATH)
+### `add_item(self, context, data)`
 
-: Initializes the database manager with a connection and executor.
-  - 
+#### Description
+Inserts a new item into the database.
 
-get_primary_key(context)
+### `update_item(self, context, data)`
 
-: Retrieves the primary key column for a given table context.
-  - 
+#### Description
+Updates an existing item in the database.
 
-get_connection(self)
+### `delete_item(self, context, item_id)`
 
-: Returns the active database connection.
-  - 
+#### Description
+Deletes an item from the database.
 
-get_cursor(self)
+### `get_query_generator(context_name)`
 
-: Returns the active database cursor.
-  - 
+#### Description
+Returns a `QueryGenerator` instance for the given context.
 
-add_item(self, context, data)
+---
 
-: Inserts a new item into the database.
-  - 
+**FILENAME: utils.py**
 
-update_item(self, context, data)
+## CLASS: `DatabaseUtils`
 
-: Updates an existing item in the database.
-  - 
+### `__init__(self, db_manager)`
 
-delete_item(self, context, item_id)
+#### Description
+Accepts a single instance of `db_manager` to ensure consistency.
 
-: Deletes an item from the database.
-  - 
+### `get_assembly_image(self, assembly_id)`
 
-get_query_generator(context_name)
+#### Description
+Retrieves the image path for a given assembly.
 
-: Returns a QueryGenerator instance for the given context.
+### `get_entity_details(self, entity_id, entity_type)`
 
-### 
+#### Description
+Fetches details of an entity (Assembly, Part, or Supplier).
 
-utils.py
+### `connection_debugger(func)`
 
+#### Description
+Decorator for debugging connection-related functions.
 
-#### 
+### `undo_last_action(self, table, fetch_query)`
 
-DatabaseUtils
+#### Description
+Rolls back the last action and refreshes the table.
 
+### `backup_database()`
 
-- **Description**: Contains general database-related utility functions.
-- **Methods**:
-  - 
+#### Description
+Creates a timestamped backup of the database.
 
-__init__(self, db_manager)
+---
 
-: Accepts a single instance of db_manager to ensure consistency.
-  - 
+**FILENAME: assembly_parts_fetcher.py**
 
-get_assembly_image(self, assembly_id)
+## CLASS: `AssemblyPartsFetcher`
 
-: Retrieves the image path for a given assembly.
-  - 
+### `__init__(self, db_manager)`
 
-get_entity_details(self, entity_id, entity_type)
+#### Description
+Initializes the `AssemblyPartsFetcher` with a database connection.
 
-: Fetches details of an entity (Assembly, Part, or Supplier).
-  - 
+### `fetch_available_items(self, assembly_id)`
 
-connection_debugger(func)
+#### Description
+Fetches available items for a given assembly.
 
-: Decorator for debugging connection-related functions.
-  - 
+---
 
-undo_last_action(self, table, fetch_query)
+**FILENAME: assembly_form.py**
 
-: Rolls back the last action and refreshes the table.
-  - 
+## CLASS: `AssemblyForm`
 
-backup_database()
+### `__init__(self, parent, db_manager, assembly_id=None)`
 
-: Creates a timestamped backup of the database.
-  - 
+#### Description
+Initializes the form with the parent widget, database manager, and optional assembly ID.
 
-prepare_update_params(columns, form_data)
+### `load_assembly_data(self)`
 
-: Prepares parameters for updating a record.
-  - 
+#### Description
+Loads data for the specified assembly ID into the form fields.
 
-insert_item_in_db(db_query_executor, context, columns, form_data, insert_query, debug=False)
+### `save_assembly(self)`
 
-: Inserts a cloned item into the database.
+#### Description
+Saves the assembly data to the database.
 
-### 
+### `validate_form(self)`
 
-operations.py
+#### Description
+Validates the form data before saving.
 
+---
 
-#### 
+**FILENAME: part_form.py**
 
-DatabaseOperations
+## CLASS: `PartForm`
 
+### `__init__(self, parent, db_manager, part_id=None)`
 
-- **Description**: Handles all database transactions (CRUD operations).
-- **Methods**:
-  - 
+#### Description
+Initializes the form with the parent widget, database manager, and optional part ID.
 
-__init__(self, db_path=DATABASE_PATH)
+### `load_part_data(self)`
 
-: Initializes the database operations with the database path.
-  - 
+#### Description
+Loads data for the specified part ID into the form fields.
 
-_connect(self)
+### `save_part(self)`
 
-: Creates a database connection.
-  - 
+#### Description
+Saves the part data to the database.
 
-fetch_all(self, table_name)
+### `validate_form(self)`
 
-: Fetches all items from the table.
-  - 
+#### Description
+Validates the form data before saving.
 
-add_item(self, table_name, data)
+---
 
-: Inserts an item into the specified table.
-  - 
+**FILENAME: supplier_form.py**
 
-update_item(self, table_name, item_id, data)
+## CLASS: `SupplierForm`
 
-: Updates an item in the database.
-  - 
+### `__init__(self, parent, db_manager, supplier_id=None)`
 
-clone_item(self, table_name, item_id)
+#### Description
+Initializes the form with the parent widget, database manager, and optional supplier ID.
 
-: Clones an existing item in the database.
-  - 
+### `load_supplier_data(self)`
 
-delete_item(self, table_name, item_id)
+#### Description
+Loads data for the specified supplier ID into the form fields.
 
-: Deletes an item from the database.
+### `save_supplier(self)`
 
-### 
+#### Description
+Saves the supplier data to the database.
 
-assembly_parts_fetcher.py
+### `validate_form(self)`
 
+#### Description
+Validates the form data before saving.
 
-#### `AssemblyPartsFetcher`
-- **Description**: Fetches available parts and assemblies that are not assigned to a given assembly.
-- **Methods**:
-  - 
+---
 
-__init__(self, db_manager)
-
-: Initializes the AssemblyPartsFetcher with a database connection.
-  - 
-
-fetch_available_items(self, assembly_id)
-
-: Fetches available items for a given assembly.
-
-These classes and functions collectively manage the database interactions, ensuring that CRUD operations, transactions, and utility functions are handled efficiently and consistently across the application.
-
-kbuddle: explain the classes and fucntions within the project folder forms
-
-GitHub Copilot: The `forms` folder contains several classes and functions that handle the creation and management of various forms within the application. Here is an overview of the key classes and functions:
-
-### `src/forms/assembly_form.py`
-#### `AssemblyForm`
-- **Description**: Manages the form for creating and editing assemblies.
-- **Methods**:
-  - `__init__(self, parent, db_manager, assembly_id=None)`: Initializes the form with the parent widget, database manager, and optional assembly ID.
-  - `load_assembly_data(self)`: Loads data for the specified assembly ID into the form fields.
-  - `save_assembly(self)`: Saves the assembly data to the database.
-  - `validate_form(self)`: Validates the form data before saving.
-
-### `src/forms/part_form.py`
-#### `PartForm`
-- **Description**: Manages the form for creating and editing parts.
-- **Methods**:
-  - `__init__(self, parent, db_manager, part_id=None)`: Initializes the form with the parent widget, database manager, and optional part ID.
-  - `load_part_data(self)`: Loads data for the specified part ID into the form fields.
-  - `save_part(self)`: Saves the part data to the database.
-  - `validate_form(self)`: Validates the form data before saving.
-
-### 
-
-supplier_form.py
-
-
-#### `SupplierForm`
-- **Description**: Manages the form for creating and editing suppliers.
-- **Methods**:
-  - `__init__(self, parent, db_manager, supplier_id=None)`: Initializes the form with the parent widget, database manager, and optional supplier ID.
-  - `load_supplier_data(self)`: Loads data for the specified supplier ID into the form fields.
-  - `save_supplier(self)`: Saves the supplier data to the database.
-  - `validate_form(self)`: Validates the form data before saving.
-
-### `src/forms/form_utils.py`
-#### `FormUtils`
-- **Description**: Contains utility functions for form management.
-- **Methods**:
-  - `populate_combobox(combobox, items)`: Populates a combobox with a list of items.
-  - `clear_form_fields(form)`: Clears all fields in the specified form.
-  - `set_form_readonly(form, readonly=True)`: Sets the form fields to read-only mode.
-
-### `src/forms/form_manager.py`
-#### `FormManager`
-- **Description**: Manages the creation and display of different forms.
-- **Methods**:
-  - `__init__(self, db_manager)`: Initializes the form manager with the database manager.
-  - `show_assembly_form(self, parent, assembly_id=None)`: Displays the assembly form.
-  - `show_part_form(self, parent, part_id=None)`: Displays the part form.
-  - `show_supplier_form(self, parent, supplier_id=None)`: Displays the supplier form.
-
-These classes and functions collectively manage the creation, display, and validation of forms within the application, ensuring that user input is handled efficiently and consistently.
+This ensures that the document follows a consistent structure, keeping filenames, classes, and functions well-organized. Let me know if you need any further refinements!
