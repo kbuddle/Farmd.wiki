@@ -255,3 +255,4 @@ fetch_available_items(self, assembly_id)
 Description
 
 Fetches available items for a given assembly.
+
