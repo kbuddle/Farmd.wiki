@@ -43,25 +43,16 @@
 
 # FILENAME: database_transaction.py
 
-
-
 ## CLASS: DatabaseTransactionManager
-
-
 
 ### __init__(self, db_path=DATABASE_PATH)
 
-
-
 * Initializes the transaction manager with the database path.
-
-
 
 ### get_connection(self)
 
-
-
 * Returns the active database connection.
+
 ### update_item(self, context, item_id, updated_data)
 
 * Updates an existing record in the database.
@@ -84,364 +75,368 @@
 
 # FILENAME: database_transaction.py
 
-
-
 ## CLASS: DatabaseTransactionManager
-
-
 
 ### __init__(self, db_path=DATABASE_PATH)
 
-
-
 * Initializes the transaction manager with the database path.
-
-
 
 ### get_connection(self)
 
-
-
 * Returns the active database connection.
-
-
 
 ### get_cursor(self)
 
+* Returns the active database cursor.
 
+### open_connection(self)
 
-Returns the active database cursor.
+* Opens a new database connection if not already opened.
 
+### begin_transaction(self)
 
+* Begins a database transaction.
 
-open_connection(self)
+### commit_transaction(self)
 
+* Commits the current transaction.
 
+### rollback_transaction(self)
 
-Opens a new database connection if not already opened.
+* Rolls back the current transaction.
 
+### *close(self)
 
+* Closes the database transaction and ensures cleanup.
 
-begin_transaction(self)
+### close_all_connections(self)
 
+* Closes all active database connections.
 
+# FILENAME: query_generator.py
 
-Begins a database transaction.
+## CLASS: QueryGenerator
 
+### __init__(self, context_name, database_manager, debug=False)
 
+* Initializes the QueryGenerator with the context name and retrieves column definitions.
 
-commit_transaction(self)
+### generate_fetch_query(self)
 
+* Generates a SQL SELECT query.
 
+### generate_insert_query(self)
 
-Commits the current transaction.
+* Generates a SQL INSERT query.
 
+### generate_update_query(self)
 
+* Generates a SQL UPDATE query.
 
-rollback_transaction(self)
+### generate_delete_query(self)
 
+* Generates a SQL DELETE query.
 
+### generate_sort_query(self, base_query, sort_column, sort_direction)
 
-Rolls back the current transaction.
+* Generates a SQL query for sorting.
 
+### get_all_queries(self)
 
+* Returns all generated queries.
 
-close(self)
+# FILENAME: database_manager.py
 
+## CLASS: DatabaseManager
 
+### __init__(self, db_path=DATABASE_PATH)
 
-Closes the database transaction and ensures cleanup.
+* Initializes the database manager with a connection and executor.
 
+### get_primary_key(context)
 
+* Retrieves the primary key column for a given table context.
 
-close_all_connections(self)
+### get_connection(self)
 
+* Returns the active database connection.
 
+### get_cursor(self)
 
-Closes all active database connections.
+* Returns the active database cursor.
 
+### add_item(self, context, data)
 
+* Inserts a new item into the database.
 
-FILENAME: query_generator.py
+### update_item(self, context, data)
 
+* Updates an existing item in the database.
 
+### delete_item(self, context, item_id)
 
-CLASS: QueryGenerator
+* Deletes an item from the database.
 
+### get_query_generator(context_name)
 
+* Returns a QueryGenerator instance for the given context.
 
-__init__(self, context_name, database_manager, debug=False)
+# FILENAME: utils.py
 
+## CLASS: DatabaseUtils
 
+### __init__(self, db_manager)
 
-Initializes the QueryGenerator with the context name and retrieves column definitions.
+* Accepts a single instance of db_manager to ensure consistency.
 
+### get_assembly_image(self, assembly_id)
 
+* Retrieves the image path for a given assembly.
 
-generate_fetch_query(self)
+### get_entity_details(self, entity_id, entity_type)
 
+* Fetches details of an entity (Assembly, Part, or Supplier).
 
+### connection_debugger(func)
 
-Generates a SQL SELECT query.
+* Decorator for debugging connection-related functions.
 
+### undo_last_action(self, table, fetch_query)
 
+* Rolls back the last action and refreshes the table.
 
-generate_insert_query(self)
+### backup_database()
 
+* Creates a timestamped backup of the database.
 
+# FILENAME: assembly_parts_fetcher.py
 
-Generates a SQL INSERT query.
+## CLASS: AssemblyPartsFetcher
 
+### __init__(self, db_manager)
 
+* Initalizes the AssemblyPartsFetcher with a database connection.
 
-generate_update_query(self)
+### fetch_available_items(self, assembly_id)
 
+* Fetches available items for a given assembly
 
+# FILENAME: utils.py
 
-Generates a SQL UPDATE query.
-
-
-
-generate_delete_query(self)
-
-
-
-Generates a SQL DELETE query.
-
-
-
-generate_sort_query(self, base_query, sort_column, sort_direction)
-
-
-
-Generates a SQL query for sorting.
-
-
-
-get_all_queries(self)
-
-
-
-Returns all generated queries.
-
-
-
-FILENAME: database_manager.py
-
-
-
-CLASS: DatabaseManager
-
-
-
-__init__(self, db_path=DATABASE_PATH)
-
-
-
-Initializes the database manager with a connection and executor.
-
-
-
-get_primary_key(context)
-
-
-
-Retrieves the primary key column for a given table context.
-
-
-
-get_connection(self)
-
-
-
-Returns the active database connection.
-
-
-
-get_cursor(self)
-
-
-
-Returns the active database cursor.
-
-
-
-add_item(self, context, data)
-
-
-
-Inserts a new item into the database.
-
-
-
-update_item(self, context, data)
-
-
-
-Updates an existing item in the database.
-
-
-
-delete_item(self, context, item_id)
-
-
-
-Deletes an item from the database.
-
-
-
-get_query_generator(context_name)
-
-
-
-Returns a QueryGenerator instance for the given context.
-
-
-
-FILENAME: utils.py
-
-
-
-CLASS: DatabaseUtils
-
-
+## CLASS: DatabaseUtils
 
 __init__(self, db_manager)
 
+* Accepts a single instance of db_manager to ensure consistency.
 
+### get_assembly_image(self, assembly_id)
 
-Accepts a single instance of db_manager to ensure consistency.
+* Retrieves the image path for a given assembly.
 
+### get_entity_details(self, entity_id, entity_type)
 
+* Fetches details of an entity (Assembly, Part, or Supplier).
 
-get_assembly_image(self, assembly_id)
+### connection_debugger(func)
 
+* Decorator for debugging connection-related functions.
 
+### undo_last_action(self, table, fetch_query)
 
-Retrieves the image path for a given assembly.
+* Rolls back the last action and refreshes the table.
 
+### backup_database()
 
+* Creates a timestamped backup of the database.
 
-get_entity_details(self, entity_id, entity_type)
+# FILENAME: assembly_parts_fetcher.py
 
+## CLASS: AssemblyPartsFetcher
 
+### __init__(self, db_manager)
 
-Fetches details of an entity (Assembly, Part, or Supplier).
+* Initializes the AssemblyPartsFetcher with a database connection.
 
+### fetch_available_items(self, assembly_id)
 
+* Fetches available items for a given assembly.
 
-connection_debugger(func)
+# FILENAME: database_services.py
 
+## CLASS: DatabaseService
 
+### init(self, database_manager)
 
-Decorator for debugging connection-related functions.
+* Initializes the database service.
 
+### add_item(self, context, data)
 
+* Inserts a new record into the database.
 
-undo_last_action(self, table, fetch_query)
+### update_item(self, context, item_id, updated_data)
 
+* Updates an existing record in the database.
 
+### clone_item(self, context, item_id)
 
-Rolls back the last action and refreshes the table.
+* Clones an existing record by duplicating its values.
 
+### delete_item(self, context, item_id)
 
+* Deletes a record from the database.
 
-backup_database()
+### fetch_all(self, context)
 
+* Fetches all records from the database.
 
+### get_primary_key(self, context)
 
-Creates a timestamped backup of the database.
+* Retrieves the primary key column for a given table context.
 
+# FILENAME: database_transaction.py
 
+## CLASS: DatabaseTransactionManager
 
-FILENAME: assembly_parts_fetcher.py
+### init(self, db_path=DATABASE_PATH)
 
+* Initializes the transaction manager with the database path.
 
+### get_connection(self)
 
-CLASS: AssemblyPartsFetcher
+* Returns the active database connection.
 
+### get_cursor(self)
 
+* Returns the active database cursor.
 
-__init__(self, db_manager)
+### open_connection(self)
 
+* Opens a new database connection if not already opened.
 
+### begin_transaction(self)
 
-Initializes the AssemblyPartsFetcher with a database connection.
+* Begins a database transaction.
 
+### commit_transaction(self)
 
+* Commits the current transaction.
 
-fetch_available_items(self, assembly_id)
+### rollback_transaction(self)
 
+* Rolls back the current transaction.
 
+### close(self)
 
-Fetches available items for a given assembly.
+* Closes the database transaction and ensures cleanup.
 
+### close_all_connections(self)
 
+* Closes all active database connections.
 
-FILENAME: utils.py
+# FILENAME: query_generator.py
 
-CLASS: DatabaseUtils
+## CLASS: QueryGenerator
 
-__init__(self, db_manager)
+### init(self, context_name, database_manager, debug=False)
 
-Accepts a single instance of db_manager to ensure consistency.
+* Initializes the QueryGenerator with the context name and retrieves column definitions.
 
-get_assembly_image(self, assembly_id)
+### generate_fetch_query(self)
 
-Retrieves the image path for a given assembly.
+* Generates a SQL SELECT query.
 
-get_entity_details(self, entity_id, entity_type)
+### generate_insert_query(self)
 
-Fetches details of an entity (Assembly, Part, or Supplier).
+* Generates a SQL INSERT query.
 
-connection_debugger(func)
+### generate_update_query(self)
 
-Decorator for debugging connection-related functions.
+* Generates a SQL UPDATE query.
 
-undo_last_action(self, table, fetch_query)
+### generate_delete_query(self)
 
-Rolls back the last action and refreshes the table.
+* Generates a SQL DELETE query.
 
-backup_database()
+### generate_sort_query(self, base_query, sort_column, sort_direction)
 
-Creates a timestamped backup of the database.
+* Generates a SQL query for sorting.
 
-FILENAME: assembly_parts_fetcher.py
+### get_all_queries(self)
 
-CLASS: AssemblyPartsFetcher
+* Returns all generated queries.
 
-__init__(self, db_manager)
+# FILENAME: database_manager.py
 
-Initializes the AssemblyPartsFetcher with a database connection.
+## CLASS: DatabaseManager
 
-fetch_available_items(self, assembly_id)
+### init(self, db_path=DATABASE_PATH)
 
-Fetches available items for a given assembly.
+* Initializes the database manager with a connection and executor.
 
+### get_primary_key(context)
 
+* Retrieves the primary key column for a given table context.
 
+### get_connection(self)
 
+* Returns the active database connection.
 
+### get_cursor(self)
 
+* Returns the active database cursor.
 
-ILENAME: database_services.py
+### add_item(self, context, data)
 
-CLASS: DatabaseService
+* Inserts a new item into the database.
 
-init(self, database_manager)
+### update_item(self, context, data)
 
-Initializes the database service.
+* Updates an existing item in the database.
 
-add_item(self, context, data)
+### delete_item(self, context, item_id)
 
-Inserts a new record into the database.
+* Deletes an item from the database.
 
-update_item(self, context, item_id, updated_data)
+### get_query_generator(context_name)
 
-Updates an existing record in the database.
+* Returns a QueryGenerator instance for the given context.
 
-clone_item(self, context, item_id)
+# FILENAME: utils.py
 
-Clones an existing record by duplicating its values.
+## CLASS: DatabaseUtils
 
-delete_item(self, context, item_id)
+### init(self, db_manager)
+
+* Accepts a single instance of db_manager to ensure consistency.
+
+### get_assembly_image(self, assembly_id)
+
+* Retrieves the image path for a given assembly.
+
+### get_entity_details(self, entity_id, entity_type)
+
+* Fetches details of an entity (Assembly, Part, or Supplier).
+
+### connection_debugger(func)
+
+* Decorator for debugging connection-related functions.
+
+### undo_last_action(self, table, fetch_query)
+
+* Rolls back the last action and refreshes the table.
+
+### backup_database()
+
+* Creates a timestamped backup of the database.
+
+# FILENAME: assembly_parts_fetcher.py
+
+## CLASS: AssemblyPartsFetcher
+
+### init(self, db_manager)
+
+* Initializes the AssemblyPartsFetcher with a database connection.
+
+### fetch_available_items(self, assembly_id)
+
+* Fetches available items for a given assembly.
