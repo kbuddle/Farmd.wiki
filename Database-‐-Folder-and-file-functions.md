@@ -1,6 +1,6 @@
-FILENAME: database_services.py
+# FILENAME: database_services.py
 
-CLASS: DatabaseService
+## CLASS: DatabaseService
 
 __init__(self, database_manager)
 
@@ -44,9 +44,9 @@ Description
 
 Retrieves the primary key column for a given table context.
 
-FILENAME: database_transaction.py
+# FILENAME: database_transaction.py
 
-CLASS: DatabaseTransactionManager
+## CLASS: DatabaseTransactionManager
 
 __init__(self, db_path=DATABASE_PATH)
 
@@ -102,9 +102,9 @@ Description
 
 Closes all active database connections.
 
-FILENAME: query_generator.py
+# FILENAME: query_generator.py
 
-CLASS: QueryGenerator
+## CLASS: QueryGenerator
 
 __init__(self, context_name, database_manager, debug=False)
 
@@ -148,9 +148,9 @@ Description
 
 Returns all generated queries.
 
-FILENAME: database_manager.py
+# FILENAME: database_manager.py
 
-CLASS: DatabaseManager
+## CLASS: DatabaseManager
 
 __init__(self, db_path=DATABASE_PATH)
 
@@ -200,9 +200,9 @@ Description
 
 Returns a QueryGenerator instance for the given context.
 
-FILENAME: utils.py
+# FILENAME: database_utils.py
 
-CLASS: DatabaseUtils
+## CLASS: DatabaseUtils
 
 __init__(self, db_manager)
 
@@ -240,9 +240,9 @@ Description
 
 Creates a timestamped backup of the database.
 
-FILENAME: assembly_parts_fetcher.py
+# FILENAME: assembly_parts_fetcher.py
 
-CLASS: AssemblyPartsFetcher
+## CLASS: AssemblyPartsFetcher
 
 __init__(self, db_manager)
 
