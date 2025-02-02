@@ -22,3 +22,10 @@ delete_item(self, context, item_id)
 
 Deletes a record from the database.
 
+fetch_all(self, context)
+
+Fetches all records from the database.
+
+get_primary_key(self, context)
+
+Retrieves the primary key column for a given table context.
