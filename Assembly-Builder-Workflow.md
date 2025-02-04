@@ -1,4 +1,4 @@
-📌 Current Workflow for Adding Parts to Assemblies
+# 📌 Current Workflow for Adding Parts to Assemblies
 1️⃣ Select an Assembly in show_assemblies
 TreeView displays the list of assemblies.
 Detail Frame (bottom half) displays selected assembly details.
@@ -24,7 +24,9 @@ Final Steps
 
 ✅ Save → Updates the Assemblies_Parts table.
 ✅ Cancel → Discards changes and closes the build window.
-❓ Missing or Unclear Functionality
+
+
+# ❓ Missing or Unclear Functionality
 1️⃣ Live Editing in TreeView
 
 Can users edit quantities directly in the TreeView, or do we use a separate modal/pop-up?
